@@ -123,9 +123,6 @@ function App() {
         <span className="side-label side-label-left">ऑटो</span>
         <span className="side-label side-label-right">वाला</span>
       </div>
-      <div className="auto-wala-layer" aria-hidden="true">
-        <img src="/auto-wala-title.png" alt="" className="auto-wala-image" />
-      </div>
 
       <section className="player-stage">
         <div className="micro-label">
