@@ -52,9 +52,13 @@ npm run preview
 
 ## Customize
 
-The main visual is an original SVG auto illustration in:
+The background is an animated road scene in:
 
-`src/components/AutoIllustration.jsx`
+`src/components/RoadScene.jsx`
+
+Its foreground hero illustration, an original SVG auto rickshaw, is in:
+
+`src/components/AutoRickshaw.jsx`
 
 The music player is in:
 
