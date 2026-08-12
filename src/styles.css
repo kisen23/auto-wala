@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 :root {
   color: #e9e5d5;
@@ -74,22 +74,6 @@ button {
   pointer-events: none;
 }
 
-.screen::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 62px;
-  width: min(920px, 90vw);
-  height: min(520px, 58vh);
-  transform: translateX(-50%);
-  background-image: url("/auto-bg.png");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 22px 52px rgba(0, 0, 0, 0.72));
-}
 
 .grain {
   position: fixed;
@@ -241,46 +225,33 @@ button {
   display: none;
 }
 
-.auto-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.65));
-}
-
-.auto-body {
-  transform-origin: 50% 55%;
-  animation: floatauto 6s ease-in-out infinite;
-}
-
-.smoke {
-  animation: smoke 5s ease-in-out infinite;
-  transform-origin: 50% 50%;
-}
-
-.ambient {
+.cabin-scene {
   position: absolute;
+  inset: 0;
   z-index: 0;
-  border-radius: 50%;
+  overflow: hidden;
+  background: #050603;
+}
+
+.cabin-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cabin-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 5, 0.15) 0%,
+    rgba(6, 7, 5, 0.55) 62%,
+    rgba(6, 7, 5, 0.86) 100%
+  );
   pointer-events: none;
-  filter: blur(50px);
-}
-
-.ambient-one {
-  width: 250px;
-  height: 250px;
-  top: 10%;
-  left: 15%;
-  background: rgba(216, 239, 54, 0.045);
-}
-
-.ambient-two {
-  width: 300px;
-  height: 300px;
-  right: 12%;
-  bottom: 8%;
-  background: rgba(82, 107, 33, 0.08);
 }
 
 .auto-side-labels {
@@ -299,7 +270,7 @@ button {
 
 .side-label {
   color: rgba(255, 255, 255, 0.96);
-  font-family: "Noto Sans Devanagari", "Space Grotesk", sans-serif;
+  font-family: "Baloo 2", "Noto Sans Devanagari", "Space Grotesk", sans-serif;
   font-size: clamp(72px, 7.2vw, 102px);
   font-weight: 800;
   line-height: 1;
@@ -946,28 +917,6 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-@keyframes floatauto {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(-0.35deg);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0) rotate(0.35deg);
-  }
-}
-
-@keyframes smoke {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translate(-22px, -22px) scale(1.08);
-    opacity: 0.35;
-  }
-}
-
 @keyframes equalizer {
   from {
     transform: scaleY(0.35);
@@ -1015,12 +964,6 @@ input[type="range"]::-moz-range-thumb {
 
   .art-layer {
     display: none;
-  }
-
-  .screen::after {
-    top: 92px;
-    width: min(560px, 96vw);
-    height: min(360px, 40vh);
   }
 
   .auto-side-labels {

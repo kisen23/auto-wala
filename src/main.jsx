@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import MusicPlayer from "./components/MusicPlayer";
+import CabinScene from "./components/CabinScene";
 import "./styles.css";
 
 const INSTA_HANDLE = "kishankumar95";
@@ -30,7 +31,9 @@ const TRACK = {
 
 function App() {
   const [loading, setLoading] = useState(true);
-  const [online, setOnline] = useState(30);
+  const [online, setOnline] = useState(
+    () => 20 + Math.floor(Math.random() * 11)
+  );
   const [clock, setClock] = useState("");
 
   useEffect(() => {
@@ -117,8 +120,7 @@ function App() {
         </div>
       </header>
 
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
+      <CabinScene />
       <div className="auto-side-labels" aria-hidden="true">
         <span className="side-label side-label-left">ऑटो</span>
         <span className="side-label side-label-right">वाला</span>

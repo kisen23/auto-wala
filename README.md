@@ -52,9 +52,15 @@ npm run preview
 
 ## Customize
 
-The main visual is an original SVG auto illustration in:
+The background is a looping first-person driving video composited behind a static
+auto-rickshaw cabin illustration (with a cutout for the windshield) and a handlebar
+overlay, in:
 
-`src/components/AutoIllustration.jsx`
+`src/components/CabinScene.jsx`
+
+Its assets — the video loop, cabin illustration, and handlebar image — live in:
+
+`public/cabin/`
 
 The music player is in:
 
