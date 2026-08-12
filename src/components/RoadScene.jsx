@@ -9,6 +9,7 @@ export default function RoadScene() {
       <div className="road-sky" />
       <StreetFurniture />
       <RoadTraffic />
+      <div className="road-surface" />
       <div className="road-auto-layer">
         <AutoRickshaw />
       </div>

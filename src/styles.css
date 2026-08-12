@@ -308,6 +308,24 @@ button {
   animation: traffic-scroll var(--road-cycle) linear infinite;
 }
 
+.road-surface {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  height: 4vh;
+  z-index: 3;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(216, 239, 54, 0.55) 0px,
+    rgba(216, 239, 54, 0.55) 30px,
+    transparent 30px,
+    transparent 60px
+  );
+  background-repeat: repeat-x;
+  animation: lane-scroll var(--road-cycle) linear infinite;
+}
+
 .wheel {
   transform-box: fill-box;
   transform-origin: 50% 50%;
@@ -1139,6 +1157,24 @@ input[type="range"]::-moz-range-thumb {
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes lane-scroll {
+  0% {
+    background-position-x: 0px;
+  }
+  45% {
+    background-position-x: -384px;
+  }
+  65% {
+    background-position-x: -480px;
+  }
+  85% {
+    background-position-x: -480px;
+  }
+  100% {
+    background-position-x: -600px;
   }
 }
 
