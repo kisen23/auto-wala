@@ -265,34 +265,34 @@ export default function AutoRickshaw() {
         </text>
 
         <g className="passenger passenger-seat-1">
-          <circle cx="560" cy="405" r="18" fill="#0d100b" />
+          <circle cx="560" cy="405" r="18" fill="#d8ef36" />
           <path
             d="M534 452 Q560 424 586 452 L586 470 L534 470 Z"
-            fill="#0d100b"
+            fill="#d8ef36"
           />
         </g>
 
         <g className="passenger passenger-seat-2">
-          <circle cx="700" cy="405" r="18" fill="#0d100b" />
+          <circle cx="700" cy="405" r="18" fill="#d8ef36" />
           <path
             d="M674 452 Q700 424 726 452 L726 470 L674 470 Z"
-            fill="#0d100b"
+            fill="#d8ef36"
           />
         </g>
 
         <g className="passenger passenger-alight">
-          <circle cx="905" cy="500" r="17" fill="#0d100b" />
+          <circle cx="905" cy="500" r="17" fill="#d8ef36" />
           <path
             d="M880 545 Q905 518 930 545 L930 562 L880 562 Z"
-            fill="#0d100b"
+            fill="#d8ef36"
           />
         </g>
 
         <g className="passenger passenger-board">
-          <circle cx="255" cy="500" r="17" fill="#0d100b" />
+          <circle cx="255" cy="500" r="17" fill="#d8ef36" />
           <path
             d="M230 545 Q255 518 280 545 L280 562 L230 562 Z"
-            fill="#0d100b"
+            fill="#d8ef36"
           />
         </g>
       </g>

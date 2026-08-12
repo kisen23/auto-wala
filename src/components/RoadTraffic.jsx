@@ -6,10 +6,10 @@ const TILE_COUNT = 2;
 function Car({ x }) {
   return (
     <g>
-      <rect x={x} y="40" width="90" height="30" rx="8" fill="#20260f" />
+      <rect x={x} y="40" width="90" height="30" rx="8" fill="#526b21" />
       <rect x={x + 14} y="24" width="55" height="20" rx="6" fill="#20260f" />
-      <circle cx={x + 18} cy="72" r="10" fill="#0c0e08" />
-      <circle cx={x + 72} cy="72" r="10" fill="#0c0e08" />
+      <circle cx={x + 18} cy="72" r="10" fill="#181d10" />
+      <circle cx={x + 72} cy="72" r="10" fill="#181d10" />
     </g>
   );
 }
@@ -17,19 +17,19 @@ function Car({ x }) {
 function Bus({ x }) {
   return (
     <g>
-      <rect x={x} y="10" width="160" height="62" rx="6" fill="#181d10" />
-      <rect x={x + 12} y="20" width="30" height="22" fill="#0c0e08" />
-      <rect x={x + 52} y="20" width="30" height="22" fill="#0c0e08" />
-      <rect x={x + 92} y="20" width="30" height="22" fill="#0c0e08" />
-      <circle cx={x + 30} cy="76" r="11" fill="#0c0e08" />
-      <circle cx={x + 130} cy="76" r="11" fill="#0c0e08" />
+      <rect x={x} y="10" width="160" height="62" rx="6" fill="#647d2b" />
+      <rect x={x + 12} y="20" width="30" height="22" fill="#20260f" />
+      <rect x={x + 52} y="20" width="30" height="22" fill="#20260f" />
+      <rect x={x + 92} y="20" width="30" height="22" fill="#20260f" />
+      <circle cx={x + 30} cy="76" r="11" fill="#181d10" />
+      <circle cx={x + 130} cy="76" r="11" fill="#181d10" />
     </g>
   );
 }
 
 function Cyclist({ x }) {
   return (
-    <g stroke="#1b1f14" strokeWidth="4" fill="none">
+    <g stroke="#526b21" strokeWidth="4" fill="none">
       <circle cx={x} cy="68" r="14" />
       <circle cx={x + 50} cy="68" r="14" />
       <path
@@ -41,7 +41,7 @@ function Cyclist({ x }) {
 
 function Bike({ x }) {
   return (
-    <g stroke="#1b1f14" strokeWidth="5" fill="none">
+    <g stroke="#526b21" strokeWidth="5" fill="none">
       <circle cx={x} cy="68" r="15" />
       <circle cx={x + 60} cy="68" r="15" />
       <path

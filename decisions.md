@@ -100,6 +100,20 @@ project's small size this is a reasonable "getting started" state, but anyone bu
 on top of it for longer-term maintenance should expect to add basic tooling
 (ESLint/Prettier at minimum) themselves.
 
+**Road scene silhouette colors were brightened after a manual browser QA pass.**
+The passengers, street furniture, and traffic layers were originally implemented
+with near-black fills (`#0d100b`, `#1b1f14`, `#161a10`, `#0f120b`, `#20260f`,
+`#181d10`, `#0c0e08`) against the similarly dark sky gradient — chosen without ever
+rendering them, so they were nearly invisible. Fixed by reusing hues already in the
+vehicle's own gradient palette: passengers now use the bright lime `#d8ef36` (reads
+as a backlit silhouette against the cabin glass); street furniture and vehicle
+bodies use the body-gradient olive stops `#647d2b`/`#526b21`/`#354816`; vehicle
+windows/wheels were kept deliberately darker than their bodies (`#20260f`/`#181d10`)
+for a tinted-glass/tire look, but no longer near-black-on-near-black. `.street-furniture`'s
+CSS opacity was also raised from `0.55` to `0.75` so the brighter fills aren't
+washed back out. Color/opacity-only change — no structural markup, timing, or z-index
+touched.
+
 **`React.StrictMode` is on, which double-invokes effects in dev.**
 Worth knowing when debugging the YouTube player setup effect — in dev, mount/cleanup
 of the effect (script injection, player creation/destroy) runs twice. The code already
