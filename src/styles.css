@@ -74,22 +74,6 @@ button {
   pointer-events: none;
 }
 
-.screen::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 62px;
-  width: min(920px, 90vw);
-  height: min(520px, 58vh);
-  transform: translateX(-50%);
-  background-image: url("/auto-bg.png");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 22px 52px rgba(0, 0, 0, 0.72));
-}
 
 .grain {
   position: fixed;
@@ -259,28 +243,50 @@ button {
   transform-origin: 50% 50%;
 }
 
-.ambient {
+.road-scene {
   position: absolute;
+  inset: 0;
   z-index: 0;
-  border-radius: 50%;
+  overflow: hidden;
+  --road-cycle: 28s;
+}
+
+.road-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 7, 0.9) 0%,
+    rgba(18, 20, 10, 0.85) 55%,
+    rgba(24, 22, 4, 0.82) 100%
+  );
+}
+
+.road-auto-layer {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  width: min(560px, 68vw);
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.road-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 7, 5, 0.15) 0%,
+    rgba(6, 7, 5, 0.55) 62%,
+    rgba(6, 7, 5, 0.86) 100%
+  );
   pointer-events: none;
-  filter: blur(50px);
 }
 
-.ambient-one {
-  width: 250px;
-  height: 250px;
-  top: 10%;
-  left: 15%;
-  background: rgba(216, 239, 54, 0.045);
-}
-
-.ambient-two {
-  width: 300px;
-  height: 300px;
-  right: 12%;
-  bottom: 8%;
-  background: rgba(82, 107, 33, 0.08);
+.passenger-alight,
+.passenger-board {
+  opacity: 0;
 }
 
 .auto-side-labels {
@@ -1015,12 +1021,6 @@ input[type="range"]::-moz-range-thumb {
 
   .art-layer {
     display: none;
-  }
-
-  .screen::after {
-    top: 92px;
-    width: min(560px, 96vw);
-    height: min(360px, 40vh);
   }
 
   .auto-side-labels {

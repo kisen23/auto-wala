@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import MusicPlayer from "./components/MusicPlayer";
+import RoadScene from "./components/RoadScene";
 import "./styles.css";
 
 const INSTA_HANDLE = "kishankumar95";
@@ -117,8 +118,7 @@ function App() {
         </div>
       </header>
 
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
+      <RoadScene />
       <div className="auto-side-labels" aria-hidden="true">
         <span className="side-label side-label-left">ऑटो</span>
         <span className="side-label side-label-right">वाला</span>

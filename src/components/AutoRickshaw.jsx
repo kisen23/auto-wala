@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function AutoIllustration() {
+export default function AutoRickshaw() {
   return (
     <svg
       className="auto-svg"
@@ -136,39 +136,43 @@ export default function AutoIllustration() {
           fill="none"
         />
 
-        <circle
-          cx="340"
-          cy="548"
-          r="67"
-          fill="#080908"
-          stroke="#2d3028"
-          strokeWidth="18"
-        />
-        <circle
-          cx="340"
-          cy="548"
-          r="27"
-          fill="#11140f"
-          stroke="#77786e"
-          strokeWidth="4"
-        />
+        <g className="wheel wheel-left">
+          <circle
+            cx="340"
+            cy="548"
+            r="67"
+            fill="#080908"
+            stroke="#2d3028"
+            strokeWidth="18"
+          />
+          <circle
+            cx="340"
+            cy="548"
+            r="27"
+            fill="#11140f"
+            stroke="#77786e"
+            strokeWidth="4"
+          />
+        </g>
 
-        <circle
-          cx="815"
-          cy="548"
-          r="67"
-          fill="#080908"
-          stroke="#2d3028"
-          strokeWidth="18"
-        />
-        <circle
-          cx="815"
-          cy="548"
-          r="27"
-          fill="#11140f"
-          stroke="#77786e"
-          strokeWidth="4"
-        />
+        <g className="wheel wheel-right">
+          <circle
+            cx="815"
+            cy="548"
+            r="67"
+            fill="#080908"
+            stroke="#2d3028"
+            strokeWidth="18"
+          />
+          <circle
+            cx="815"
+            cy="548"
+            r="27"
+            fill="#11140f"
+            stroke="#77786e"
+            strokeWidth="4"
+          />
+        </g>
 
         <path
           d="M190 535 L265 535"
@@ -259,6 +263,38 @@ export default function AutoIllustration() {
         >
           AW / FM
         </text>
+
+        <g className="passenger passenger-seat-1">
+          <circle cx="560" cy="405" r="18" fill="#0d100b" />
+          <path
+            d="M534 452 Q560 424 586 452 L586 470 L534 470 Z"
+            fill="#0d100b"
+          />
+        </g>
+
+        <g className="passenger passenger-seat-2">
+          <circle cx="700" cy="405" r="18" fill="#0d100b" />
+          <path
+            d="M674 452 Q700 424 726 452 L726 470 L674 470 Z"
+            fill="#0d100b"
+          />
+        </g>
+
+        <g className="passenger passenger-alight">
+          <circle cx="905" cy="500" r="17" fill="#0d100b" />
+          <path
+            d="M880 545 Q905 518 930 545 L930 562 L880 562 Z"
+            fill="#0d100b"
+          />
+        </g>
+
+        <g className="passenger passenger-board">
+          <circle cx="255" cy="500" r="17" fill="#0d100b" />
+          <path
+            d="M230 545 Q255 518 280 545 L280 562 L230 562 Z"
+            fill="#0d100b"
+          />
+        </g>
       </g>
     </svg>
   );
