@@ -296,6 +296,18 @@ button {
   animation: furniture-scroll var(--road-cycle) linear infinite;
 }
 
+.road-traffic {
+  position: absolute;
+  left: 0;
+  bottom: 18%;
+  width: 200%;
+  height: 9vh;
+  display: block;
+  z-index: 2;
+  opacity: 0.8;
+  animation: traffic-scroll var(--road-cycle) linear infinite;
+}
+
 .wheel {
   transform-box: fill-box;
   transform-origin: 50% 50%;
@@ -1109,6 +1121,24 @@ input[type="range"]::-moz-range-thumb {
   }
   100% {
     transform: translateX(-25%);
+  }
+}
+
+@keyframes traffic-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(-32%);
+  }
+  65% {
+    transform: translateX(-40%);
+  }
+  85% {
+    transform: translateX(-40%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
