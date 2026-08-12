@@ -12,6 +12,14 @@ preview. Independent of the live chat feature; no realtime component, no databas
 
 Fully stateless — no backend storage of any kind.
 
+- **Paper texture asset**: the one exception to "nothing pre-generated" — a small,
+  one-time script procedurally renders a subtle cream/off-white noise-and-crease
+  texture to a static PNG (`public/ride-assets/paper-texture.png`), committed to the
+  repo like any other static asset. This isn't a sourced/photographed texture; it's
+  generated once by a script and then just referenced as a normal image from then on.
+  It exists because `@vercel/og` (the PNG-rendering engine, see below) only accepts
+  raster PNG/JPEG images as `background-image` sources — not SVG, not CSS filters —
+  so a "realistic" paper feel has to be an actual bitmap, not something computed live.
 - All card inputs (`from`, `to`, `km`) are collected in a simple form on the page and
   encoded directly into a URL's query string, e.g.:
   `autowalafm.com/ride?from=Connaught+Place&to=Chandni+Chowk&km=12`
@@ -44,18 +52,37 @@ Fully stateless — no backend storage of any kind.
   - A "Download image" button: fetches the OG-image endpoint's PNG directly and
     triggers a browser download — reuses the exact same rendering as the share preview,
     no separate image-generation path to maintain.
-- **Ticket visual**: vertical receipt/ticket styling matching the site's dark/neon
-  aesthetic (perforated-edge look, "AUTO WALA FM" header/watermark), containing:
-  - Route section: two labeled pins (entered place names) connected by a dotted path
-    with a small rickshaw icon — a stylized illustration, not a real map, so it works
-    with any input including joke/fictional place names.
-  - Fare breakdown: itemized and comedic — a real-ish base fare + per-km rate, plus a
-    stack of random joke surcharges (e.g. "traffic mood tax", "chai break fee",
+- **Ticket visual**: inspired by "Receiptify"-style shareable receipt cards — a
+  photorealistic-feeling paper receipt floating on the site's dark/neon background
+  (not a photo backdrop — kept consistent with the rest of the site), scattered with
+  hand-drawn-feeling doodles and sticker captions, containing:
+  - **Paper texture**: the receipt itself sits on a subtly noisy, faintly creased
+    cream/off-white paper texture (procedurally generated, not a sourced/photographed
+    image — see Architecture) rather than a flat solid color, for the "real receipt"
+    feel. Slight rotation (a couple of degrees) for a "tossed on the table" look.
+  - **Receipt typography**: the fare/driver/plate lines use a monospace font (matches
+    a real till receipt, and reuses the site's existing "DM Mono" on the HTML page).
+  - **Route section**: two labeled pins (entered place names) connected by a dotted
+    path with a 🛺 emoji — a stylized illustration, not a real map, so it works with
+    any input including joke/fictional place names.
+  - **Fare breakdown**: itemized and comedic — a real-ish base fare + per-km rate, plus
+    a stack of random joke surcharges (e.g. "traffic mood tax", "chai break fee",
     "pothole cess", "monsoon splash charge"), summing to a total. The realism is in the
     base/per-km line; the humor is in the surcharge stack.
-  - Driver flavor: a random driver name from a curated funny-name pool, and a random
-    Indian-style plate number (state-code + digits + an "AW" fun code, e.g.
+  - **Driver flavor**: a random driver name from a curated funny-name pool, and a
+    random Indian-style plate number (state-code + digits + an "AW" fun code, e.g.
     `DL 07 AW 4269`).
+  - **Decorative barcode**: a row of random-width bars under the total, purely
+    decorative flavor (not a real scannable code) — deterministic from the same seed
+    as everything else on the ticket.
+  - **Doodle stickers**: a handful of auto-vibe emoji (🛺 ☕ 🔔 🌼 🐄 📿 🎏 🚦) scattered
+    around the card at fixed positions, each rotated slightly, plus simple hand-drawn
+    SVG/CSS squiggles (a circle around the total, a wavy underline under the "AUTO WALA
+    FM" header) — no sourced clip-art images, everything is emoji or drawn shapes.
+  - **Slogan stickers**: 2 short rotated "stamp" captions picked (deterministically,
+    same seed) from a curated pool — "SIDE LELO SIDE!", "METER CHALU HAI", "NO AC ONLY
+    VIBES", "HORN OK PLEASE", "PAKKA AUTO PROMISE", "SEATS 3 (SQUEEZE 5)" — styled like
+    small colored stamp badges, not plain text.
   - Footer tagline + "Generated at autowalafm.com" watermark (drives return visits from
     shares).
 
