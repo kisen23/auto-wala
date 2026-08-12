@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 :root {
   color: #e9e5d5;
@@ -225,56 +225,26 @@ button {
   display: none;
 }
 
-.auto-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.65));
-}
-
-.auto-body {
-  transform-origin: 50% 55%;
-  animation: floatauto 6s ease-in-out infinite;
-}
-
-.smoke {
-  animation: smoke 5s ease-in-out infinite;
-  transform-origin: 50% 50%;
-}
-
-.road-scene {
+.cabin-scene {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  --road-cycle: 28s;
+  background: #050603;
 }
 
-.road-sky {
+.cabin-video {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 12, 7, 0.9) 0%,
-    rgba(18, 20, 10, 0.85) 55%,
-    rgba(24, 22, 4, 0.82) 100%
-  );
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.road-auto-layer {
-  position: absolute;
-  left: 50%;
-  bottom: 22%;
-  width: min(560px, 68vw);
-  transform: translateX(-50%);
-  z-index: 5;
-}
-
-.road-scrim {
+.cabin-scrim {
   position: absolute;
   inset: 0;
-  z-index: 6;
+  z-index: 2;
   background: linear-gradient(
     180deg,
     rgba(6, 7, 5, 0.15) 0%,
@@ -282,66 +252,6 @@ button {
     rgba(6, 7, 5, 0.86) 100%
   );
   pointer-events: none;
-}
-
-.street-furniture {
-  position: absolute;
-  left: 0;
-  bottom: 30%;
-  width: 400%;
-  height: 14vh;
-  display: block;
-  z-index: 1;
-  opacity: 0.75;
-  animation: furniture-scroll var(--road-cycle) linear infinite;
-}
-
-.road-traffic {
-  position: absolute;
-  left: 0;
-  bottom: 18%;
-  width: 200%;
-  height: 9vh;
-  display: block;
-  z-index: 2;
-  opacity: 0.8;
-  animation: traffic-scroll var(--road-cycle) linear infinite;
-}
-
-.road-surface {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 8%;
-  height: 4vh;
-  z-index: 3;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(216, 239, 54, 0.55) 0px,
-    rgba(216, 239, 54, 0.55) 30px,
-    transparent 30px,
-    transparent 60px
-  );
-  background-repeat: repeat-x;
-  animation: lane-scroll var(--road-cycle) linear infinite;
-}
-
-.wheel {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: wheel-spin var(--road-cycle) linear infinite;
-}
-
-.passenger-seat-2 {
-  animation: seat-swap var(--road-cycle) linear infinite;
-}
-
-.passenger-alight {
-  animation: alight-walk var(--road-cycle) linear infinite;
-}
-
-.passenger-board {
-  animation: board-walk var(--road-cycle) linear infinite;
 }
 
 .auto-side-labels {
@@ -360,7 +270,7 @@ button {
 
 .side-label {
   color: rgba(255, 255, 255, 0.96);
-  font-family: "Noto Sans Devanagari", "Space Grotesk", sans-serif;
+  font-family: "Baloo 2", "Noto Sans Devanagari", "Space Grotesk", sans-serif;
   font-size: clamp(72px, 7.2vw, 102px);
   font-weight: 800;
   line-height: 1;
@@ -1007,28 +917,6 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-@keyframes floatauto {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(-0.35deg);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0) rotate(0.35deg);
-  }
-}
-
-@keyframes smoke {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translate(-22px, -22px) scale(1.08);
-    opacity: 0.35;
-  }
-}
-
 @keyframes equalizer {
   from {
     transform: scaleY(0.35);
@@ -1046,135 +934,6 @@ input[type="range"]::-moz-range-thumb {
   to {
     transform: scaleX(1);
     opacity: 1;
-  }
-}
-
-@keyframes wheel-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  45% {
-    transform: rotate(461deg);
-  }
-  65% {
-    transform: rotate(576deg);
-  }
-  85% {
-    transform: rotate(576deg);
-  }
-  100% {
-    transform: rotate(720deg);
-  }
-}
-
-@keyframes seat-swap {
-  0%,
-  64% {
-    opacity: 1;
-  }
-  66%,
-  84% {
-    opacity: 0;
-  }
-  86%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes alight-walk {
-  0%,
-  64% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  66% {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-  75% {
-    opacity: 1;
-    transform: translate(46px, 10px);
-  }
-  76%,
-  100% {
-    opacity: 0;
-    transform: translate(46px, 10px);
-  }
-}
-
-@keyframes board-walk {
-  0%,
-  74% {
-    opacity: 0;
-    transform: translate(-46px, 10px);
-  }
-  76% {
-    opacity: 1;
-    transform: translate(-46px, 10px);
-  }
-  85% {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-  86%,
-  100% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-}
-
-@keyframes furniture-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  45% {
-    transform: translateX(-16%);
-  }
-  65% {
-    transform: translateX(-20%);
-  }
-  85% {
-    transform: translateX(-20%);
-  }
-  100% {
-    transform: translateX(-25%);
-  }
-}
-
-@keyframes traffic-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  45% {
-    transform: translateX(-32%);
-  }
-  65% {
-    transform: translateX(-40%);
-  }
-  85% {
-    transform: translateX(-40%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes lane-scroll {
-  0% {
-    background-position-x: 0px;
-  }
-  45% {
-    background-position-x: -384px;
-  }
-  65% {
-    background-position-x: -480px;
-  }
-  85% {
-    background-position-x: -480px;
-  }
-  100% {
-    background-position-x: -600px;
   }
 }
 
@@ -1313,14 +1072,5 @@ input[type="range"]::-moz-range-thumb {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  .passenger-seat-2 {
-    opacity: 1;
-  }
-
-  .passenger-alight,
-  .passenger-board {
-    opacity: 0;
   }
 }

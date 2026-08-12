@@ -14,8 +14,9 @@ lives in one component tree that mounts once.
    - **Loading gate** — after 1100ms, flips `loading` from `true` → `false`. This toggles
      the `screen` element's class from `loading` to `ready`, which drives a CSS
      opacity/visibility transition that hides the `STARTING AUTO WALA FM...` splash text.
-   - **Fake "online" counter** — every 4200ms, nudges a number up or down by 1, clamped
-     to `[25, 40]`. This is cosmetic — not read from any real data source (see decisions.md).
+   - **Fake "online" counter** — initialized to a random integer in `[20, 30]` on mount,
+     then every 4200ms nudges it up or down by 1, clamped to `[25, 40]`. This is cosmetic —
+     not read from any real data source (see decisions.md).
 4. `App` renders the static chrome (header, background art layers, side labels, bottom
    note) and delegates all playback logic to `<MusicPlayer />`.
 
@@ -28,7 +29,7 @@ lives in one component tree that mounts once.
 ├── .header
 │   ├── header-left             → live clock + Instagram link (opens in new tab)
 │   └── header-right            → fake "N AUTO WALAS ONLINE" + brand mark
-├── .road-scene                  → animated Delhi road with rickshaw
+├── .cabin-scene                 → looping first-person driving video
 ├── .auto-side-labels            → Devanagari "ऑटो" / "वाला" side text
 ├── .player-stage
 │   ├── .micro-label             → "AW / FM — 001 — INDIA"
@@ -36,11 +37,14 @@ lives in one component tree that mounts once.
 └── .bottom-note                 → "THREE WHEELS / ONE FREQUENCY / ∞ STORIES"
 ```
 
-Note: the background is `RoadScene.jsx`, a full-screen animated Delhi road scene
-(sky gradient, scrolling street furniture, scrolling traffic, scrolling lane markings,
-and a foreground `AutoRickshaw` with seated passengers), rendered in place of the
-previous ambient-blob + static-PNG background. All motion is CSS `@keyframes` sharing
-one `--road-cycle` duration — see `decisions.md` for the timing design.
+Note: the background is `CabinScene.jsx` — a single full-bleed `<video>` looping
+`public/cabin/windshield-loop.mp4` (a first-person driving POV through an
+auto-rickshaw's windshield, already including the dashboard/meter/idol in its own
+frames) with a CSS gradient scrim on top for player-text legibility. This replaced an
+earlier flat-SVG animated road scene, then briefly a video-plus-illustration
+composite — see `decisions.md` for why those were discarded. `prefers-reduced-motion`
+pauses the video via a small `useEffect` (a native `<video>` can't be paused by CSS
+alone), rather than the global CSS-only reset the earlier SVG approach used.
 
 ## 3. MusicPlayer — provider-driven playback
 

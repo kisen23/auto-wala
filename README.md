@@ -52,13 +52,15 @@ npm run preview
 
 ## Customize
 
-The background is an animated road scene in:
+The background is a looping first-person driving video composited behind a static
+auto-rickshaw cabin illustration (with a cutout for the windshield) and a handlebar
+overlay, in:
 
-`src/components/RoadScene.jsx`
+`src/components/CabinScene.jsx`
 
-Its foreground hero illustration, an original SVG auto rickshaw, is in:
+Its assets — the video loop, cabin illustration, and handlebar image — live in:
 
-`src/components/AutoRickshaw.jsx`
+`public/cabin/`
 
 The music player is in:
 

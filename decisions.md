@@ -8,9 +8,9 @@ ADR log from the original author — it's a reconstruction based on reading the 
 
 **Single component tree, no routing, no state library.**
 The whole app is one screen (`main.jsx`'s `App`) plus one feature component
-(`MusicPlayer.jsx`) plus one unused illustration component. For a one-page "radio
-station" experience this is the right amount of structure — a router or Redux/Zustand
-store would be pure overhead here.
+(`MusicPlayer.jsx`) plus one background component (`CabinScene.jsx`). For a one-page
+"radio station" experience this is the right amount of structure — a router or
+Redux/Zustand store would be pure overhead here.
 
 **Provider pattern in `MusicPlayer` (`local` / `youtube` / `spotify`) via a single prop
 branch, not separate components.**
@@ -60,25 +60,31 @@ labels — acceptable given failures are swallowed (`catch {}`) and fall back to
 
 ## Things worth flagging
 
-**`AutoIllustration.jsx` was revived as `AutoRickshaw.jsx`, the hero of `RoadScene`.**
-It's no longer dead code: it gained seated-passenger silhouettes, split wheel groups,
-and door-anchor sprites, and is now rendered via `RoadScene.jsx` in place of the old
-ambient-blob background and the undocumented `public/auto-bg.png` (a static halftone
-PNG that `.screen::after` used to render — removed as part of this change).
+**The background is now a looping video (`CabinScene.jsx`), not a code-drawn scene.**
+Two earlier approaches were tried and discarded: first a flat-SVG animated "road
+scene" (`RoadScene.jsx` + `AutoRickshaw.jsx`, reviving the previously-dead
+`AutoIllustration.jsx`), then a video-plus-static-illustration composite (an
+AI-generated `windshield-loop.mp4` layered under a separate `cabin-foreground.png`
+cutout illustration and a `handlebar-hands.png` overlay). The composite looked
+doubled/wrong because the video already has the full cabin (dashboard, meter, Ganesh
+idol, mirrors) baked into its own frames — layering a second illustration of the same
+dashboard on top duplicated it. The current version plays only the video, full-bleed,
+with a CSS gradient scrim on top for player-text legibility. No JavaScript animation
+loop or timer either way — the video's native `loop` attribute handles the repeat.
 
-**The road scene's motion is entirely CSS `@keyframes`, synced via one shared
-`--road-cycle` custom property (28s).** Every animated layer (`StreetFurniture`,
-`RoadTraffic`, the lane-marking `road-surface`, the wheels, and the passenger
-stop-and-swap sequence) uses the same 0%/45%/65%/85%/100% timing windows so they
-accelerate, stop, and pull away in sync without any JavaScript timer or React state —
-consistent with the rest of the app's "no state library" approach.
+**`public/cabin/cabin-foreground.png` and `public/cabin/handlebar-hands.png` are
+unused leftovers from the discarded composite approach.** Only
+`public/cabin/windshield-loop.mp4` is referenced by `CabinScene.jsx`. The two PNGs
+were left in place rather than deleted — check with whoever generated them before
+removing, in case they're wanted for a future iteration.
 
 **The "N AUTO WALAS ONLINE" counter is fake.**
-It's a client-side random walk (`Math.random()`) clamped between 25–40, not a real
-presence/analytics count. This is a deliberate vibe/atmosphere choice (common in this
-genre of "radio station" site, e.g. saloon.wtf which the README cites as inspiration),
-not a bug — but it should not be mistaken for real user telemetry if this project is
-ever wired up to actual analytics.
+It starts at a random integer between 20–30 on page load, then does a client-side
+random walk (`Math.random()`) clamped between 25–40, not a real presence/analytics
+count. This is a deliberate vibe/atmosphere choice (common in this genre of "radio
+station" site, e.g. saloon.wtf which the README cites as inspiration), not a bug —
+but it should not be mistaken for real user telemetry if this project is ever wired
+up to actual analytics.
 
 **Hardcoded personal data in source.**
 The Instagram handle (`kishankumar95`), YouTube playlist/video IDs, and track
@@ -99,20 +105,6 @@ There's nothing enforcing code style or catching regressions automatically. Give
 project's small size this is a reasonable "getting started" state, but anyone building
 on top of it for longer-term maintenance should expect to add basic tooling
 (ESLint/Prettier at minimum) themselves.
-
-**Road scene silhouette colors were brightened after a manual browser QA pass.**
-The passengers, street furniture, and traffic layers were originally implemented
-with near-black fills (`#0d100b`, `#1b1f14`, `#161a10`, `#0f120b`, `#20260f`,
-`#181d10`, `#0c0e08`) against the similarly dark sky gradient — chosen without ever
-rendering them, so they were nearly invisible. Fixed by reusing hues already in the
-vehicle's own gradient palette: passengers now use the bright lime `#d8ef36` (reads
-as a backlit silhouette against the cabin glass); street furniture and vehicle
-bodies use the body-gradient olive stops `#647d2b`/`#526b21`/`#354816`; vehicle
-windows/wheels were kept deliberately darker than their bodies (`#20260f`/`#181d10`)
-for a tinted-glass/tire look, but no longer near-black-on-near-black. `.street-furniture`'s
-CSS opacity was also raised from `0.55` to `0.75` so the brighter fills aren't
-washed back out. Color/opacity-only change — no structural markup, timing, or z-index
-touched.
 
 **`React.StrictMode` is on, which double-invokes effects in dev.**
 Worth knowing when debugging the YouTube player setup effect — in dev, mount/cleanup
