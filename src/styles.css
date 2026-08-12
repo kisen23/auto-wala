@@ -284,9 +284,22 @@ button {
   pointer-events: none;
 }
 
-.passenger-alight,
+.wheel {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: wheel-spin var(--road-cycle) linear infinite;
+}
+
+.passenger-seat-2 {
+  animation: seat-swap var(--road-cycle) linear infinite;
+}
+
+.passenger-alight {
+  animation: alight-walk var(--road-cycle) linear infinite;
+}
+
 .passenger-board {
-  opacity: 0;
+  animation: board-walk var(--road-cycle) linear infinite;
 }
 
 .auto-side-labels {
@@ -991,6 +1004,81 @@ input[type="range"]::-moz-range-thumb {
   to {
     transform: scaleX(1);
     opacity: 1;
+  }
+}
+
+@keyframes wheel-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(461deg);
+  }
+  65% {
+    transform: rotate(576deg);
+  }
+  85% {
+    transform: rotate(576deg);
+  }
+  100% {
+    transform: rotate(720deg);
+  }
+}
+
+@keyframes seat-swap {
+  0%,
+  64% {
+    opacity: 1;
+  }
+  66%,
+  84% {
+    opacity: 0;
+  }
+  86%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes alight-walk {
+  0%,
+  64% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  66% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(46px, 10px);
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate(46px, 10px);
+  }
+}
+
+@keyframes board-walk {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translate(-46px, 10px);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(-46px, 10px);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
   }
 }
 
