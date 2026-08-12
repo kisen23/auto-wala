@@ -284,6 +284,18 @@ button {
   pointer-events: none;
 }
 
+.street-furniture {
+  position: absolute;
+  left: 0;
+  bottom: 30%;
+  width: 400%;
+  height: 14vh;
+  display: block;
+  z-index: 1;
+  opacity: 0.55;
+  animation: furniture-scroll var(--road-cycle) linear infinite;
+}
+
 .wheel {
   transform-box: fill-box;
   transform-origin: 50% 50%;
@@ -1079,6 +1091,24 @@ input[type="range"]::-moz-range-thumb {
   100% {
     opacity: 0;
     transform: translate(0, 0);
+  }
+}
+
+@keyframes furniture-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(-16%);
+  }
+  65% {
+    transform: translateX(-20%);
+  }
+  85% {
+    transform: translateX(-20%);
+  }
+  100% {
+    transform: translateX(-25%);
   }
 }
 
