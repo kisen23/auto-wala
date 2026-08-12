@@ -11,6 +11,13 @@ This resurrects `src/components/AutoIllustration.jsx`, which currently exists in
 codebase as dead code (never imported/rendered — see `decisions.md`), by extending it
 into the hero element of the new scene rather than leaving it unused.
 
+**Correction to scope:** the actual background currently visible to users is not just
+the two ambient blobs — `styles.css`'s `.screen::after` rule renders a static raster
+image, `public/auto-bg.png` (a black/yellow halftone-ink illustration of an auto,
+undocumented in `decisions.md`/`flow.md`). This rule and the PNG are removed as part of
+this work; the new SVG road scene fully replaces it, using the flat olive/lime style
+described below (not the PNG's halftone style).
+
 ## Visual style
 
 Stylized/illustrated, matching the app's existing flat-color olive/lime palette and
